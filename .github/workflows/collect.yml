@@ -1,0 +1,38 @@
+name: Collect JRA Race Data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install beautifulsoup4
+
+      - name: Collect race results
+        run: python bulk_fetch.py --manifest manifest_948.csv --delay 1.5
+
+      - name: Upload collected data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jra-race-results
+          path: |
+            results_staging.csv
+            fetch_log.csv
+          if-no-files-found: warn
+          retention-days: 7
