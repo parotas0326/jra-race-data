@@ -1,0 +1,38 @@
+name: JRA STEP66 pre-race prediction (manual verified entries)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: jra-prerace-prediction
+  cancel-in-progress: false
+jobs:
+  predict:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r jra_step65/requirements.txt
+      - name: Preflight entries (fail closed)
+        run: python jra_step66/preflight.py --entries jra_step65/entries.csv
+      - name: Predict before scheduled start
+        run: |
+          mkdir -p predictions
+          OUT="predictions/$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.csv"
+          python jra_step65/predict_prerace.py --entries jra_step65/entries.csv --model jra_step64/frozen_model.joblib --history jra_step64/history_snapshot.csv.gz --out "$OUT"
+          echo "PREDICTION_FILE=$OUT" >> "$GITHUB_ENV"
+      - name: Upload prediction artifact even if git push fails
+        uses: actions/upload-artifact@v4
+        with:
+          name: prerace-prediction-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PREDICTION_FILE }}
+          retention-days: 90
+      - name: Commit prediction without altering earlier records
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$PREDICTION_FILE"
+          git commit -m "Record pre-race prediction $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push
