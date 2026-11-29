@@ -1,0 +1,38 @@
+{
+  "train_rows": 26583,
+  "train_races": 1893,
+  "training_last_date": "2026-11-28",
+  "source_max_date": "2026-11-28",
+  "features": [
+    "distance",
+    "race",
+    "horseNumber",
+    "field_size",
+    "surface_code",
+    "course_code",
+    "last_finish",
+    "horse_starts",
+    "horse_winrate",
+    "horse_placerate",
+    "horse_meanfinish",
+    "jockey_starts",
+    "jockey_winrate",
+    "jockey_placerate",
+    "jockey_meanfinish",
+    "trainer_starts",
+    "trainer_winrate",
+    "trainer_placerate",
+    "trainer_meanfinish",
+    "surface_starts",
+    "surface_placerate",
+    "course_starts",
+    "course_placerate"
+  ],
+  "temperature": 0.9125260871,
+  "hashes": {
+    "frozen_model.joblib": "2934647693f9ad5ecd8be5050f3bbe6aaed6a782a3ac6d9d55da98af3e78724a",
+    "history_snapshot.csv.gz": "2a983da37b200090549a2ac1fc13a631615e2dee66a2673ba8e72ffc12bdb008",
+    "history_candidate.csv": "9b9ac4012e3c8fd118bb959dd8ece18c8388711409c4b3c0ede53fffabf106fe"
+  },
+  "test_status": "no post-freeze races available in snapshot"
+}
