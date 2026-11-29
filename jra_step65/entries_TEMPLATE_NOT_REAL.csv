@@ -1,0 +1,3 @@
+date,course,race,surface,distance,horseNumber,horse,jockey,trainer,scheduled_start_at
+2026-12-01,東京,1,ダート,1400,1,出走馬A,騎手A,調教師A,2026-12-01T10:00:00+09:00
+2026-12-01,東京,1,ダート,1400,2,出走馬B,騎手B,調教師B,2026-12-01T10:00:00+09:00
