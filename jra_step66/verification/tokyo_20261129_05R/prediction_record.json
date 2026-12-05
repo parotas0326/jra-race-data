@@ -1,0 +1,17 @@
+{
+  "saved_at": "2026-12-05T10:12:50.765319+00:00",
+  "status": "complete",
+  "prediction_status": "retrospective_smoke",
+  "files": {
+    "audit.json": "c0533fe679c3d256fe64170ce8ce77623e73a7b509d0b68c29662e0b2d5b143a",
+    "entries.csv": "d1dd3893333759090889c5e45197985f6c4397d5513e4422ca56006a0232a7ac",
+    "events.json": "7e5a1f134c7185ffe235f94db769edbf8be915cbddd7969fabb88ce23b1b6395",
+    "excluded.csv": "6381a29a40b0d5bfefd0388b005ea41146dcb5a5e54c8f1a481d4e4e016c86f5",
+    "features.csv": "726f505e9308aa5dbfe1670815ceca366662c9d393074506370172c8022db25b",
+    "forecast.html": "95b13b9bc94435d174cecc888ea990dd7b834c6decf0adfc7ac73773b357108a",
+    "forecast.md": "af7f1257243539a8a5f7f72a35c124ed5ebd7aa7cfd43d249e79f7255a7de5d1",
+    "predictions.csv": "ebdb158a6bdd06fbe322f2a2d00bce680014bb8232f287b6fda26945d72c7061",
+    "source.html": "b84358108f80be3757227d74e37ba397e488e43ad2ed9af4a8d174db0a4f22f9",
+    "source.json": "eebabe1b42bb70e070dc4bd270d2c8bd6ca3e42ddfde5e52cb96f2da6a230b94"
+  }
+}

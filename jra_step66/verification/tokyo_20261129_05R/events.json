@@ -1,0 +1,20 @@
+[
+  {
+    "at": "2026-12-05T10:12:45.634485+00:00",
+    "event": "model_loaded",
+    "model_sha256": "2934647693f9ad5ecd8be5050f3bbe6aaed6a782a3ac6d9d55da98af3e78724a"
+  },
+  {
+    "at": "2026-12-05T10:12:50.397989+00:00",
+    "event": "entries_validated",
+    "active": 11,
+    "excluded": 0,
+    "source_sha256": "b84358108f80be3757227d74e37ba397e488e43ad2ed9af4a8d174db0a4f22f9"
+  },
+  {
+    "at": "2026-12-05T10:12:50.757542+00:00",
+    "event": "inference_complete",
+    "runners": 11,
+    "probability_sum": 1.0000000000000002
+  }
+]

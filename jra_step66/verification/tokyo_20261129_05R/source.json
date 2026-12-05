@@ -1,0 +1,25 @@
+{
+  "race_id": "20261129_東京_05R",
+  "race_date": "2026-11-29",
+  "course": "東京",
+  "race_number": 5,
+  "scheduled_start_at": "2026-11-29T11:25:00+09:00",
+  "surface": "ダート",
+  "distance": 1600,
+  "race_name": "サラ系2歳新馬",
+  "input_source": "https://sports.yahoo.co.jp/keiba/race/denma/2605050805",
+  "input_fetched_at": "2026-12-05T10:12:50.206064+00:00",
+  "source_updated_at": "2026-11-29T11:33:00+09:00",
+  "raw_sha256": "b84358108f80be3757227d74e37ba397e488e43ad2ed9af4a8d174db0a4f22f9",
+  "declared_entry_count": 11,
+  "provider_race_id": "2605050805",
+  "source_kind": "sportsnavi_entry_table",
+  "unused_source_fields": [
+    "odds",
+    "popularity",
+    "body_weight",
+    "weather",
+    "track_condition",
+    "pedigree"
+  ]
+}

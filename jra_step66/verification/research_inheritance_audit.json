@@ -1,0 +1,22 @@
+{
+  "backup_manifest_files_verified": 276,
+  "backup_hash_mismatches": 0,
+  "github_base_commit": "613845a64ed0ca48ad6957625e9fba9606f4be3a",
+  "inspected": [
+    "STEP60 handoff",
+    "Formal prediction format Ver1.0",
+    "STEP54 report/history metadata",
+    "STEP55 run.py/metrics",
+    "STEP9 feature generator",
+    "STEP60 report",
+    "GitHub STEP64 manifest/model/history",
+    "GitHub STEP65 inference",
+    "Existing prerace.yml"
+  ],
+  "maintained_model": "STEP55 common HGB parameters, STEP64 fitted artifact",
+  "no_retraining": true,
+  "temperature_not_adopted": true,
+  "steps61_63_full_reports_present_in_supplied_sources": false,
+  "backup_step54_history_sha256": "9b9ac4012e3c8fd118bb959dd8ece18c8388711409c4b3c0ede53fffabf106fe",
+  "matches_step64_manifest_source_hash": true
+}

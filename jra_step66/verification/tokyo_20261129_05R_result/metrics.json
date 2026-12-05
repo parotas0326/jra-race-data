@@ -1,0 +1,22 @@
+{
+  "runners": 11,
+  "top_pick": "クラウドレススカイ",
+  "top_pick_actual_finish": 3,
+  "top_pick_win": false,
+  "top_pick_top3": true,
+  "winning_horse_prediction_ranks": [
+    4
+  ],
+  "dead_heat": false,
+  "late_cancellation": false,
+  "brier_per_horse": 0.08222407099943843,
+  "winner_logloss": 2.1845349414032538,
+  "independent_accuracy_evidence": false,
+  "entry_result_entity_disagreements": [],
+  "result_source": "https://www.jra.go.jp/JRADB/accessS.html?CNAME=pw01sde0105202605080520261129%2FC6",
+  "result_fetched_at": "2026-12-05T10:14:52.738113+00:00",
+  "prediction_saved_at": "2026-12-05T10:12:50.765319+00:00",
+  "result_source_sha256": "c496d02bd2ce457ec2083ac13c46cb596175468b911ff1195cbafb013f1c1f0f",
+  "prediction_sha256": "ebdb158a6bdd06fbe322f2a2d00bce680014bb8232f287b6fda26945d72c7061",
+  "prediction_status": "retrospective_smoke"
+}

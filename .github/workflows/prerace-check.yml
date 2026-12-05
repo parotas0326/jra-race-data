@@ -1,0 +1,47 @@
+name: JRA prediction checks
+on:
+  pull_request:
+    paths: ['jra_step66/**', '.github/workflows/prerace*.yml']
+  push:
+    paths: ['jra_step66/**', '.github/workflows/prerace*.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r jra_step66/requirements.txt pytest==9.0.2
+      - run: python -m pytest jra_step66/tests -q --junitxml=test-results.xml
+      - name: 保存済み出馬表の検査
+        run: >-
+          python jra_step66/preflight.py
+          --entries jra_step66/verification/tokyo_20261129_05R/entries.csv
+          --source-metadata jra_step66/verification/tokyo_20261129_05R/source.json
+          --source-html jra_step66/verification/tokyo_20261129_05R/source.html
+          --historical-smoke
+      - name: 実モデルで再現（通信不要・精度の再実験ではない）
+        run: >-
+          python -m jra_step66.predict --date 2026-11-29 --race 5 --historical-smoke
+          --entry-url https://sports.yahoo.co.jp/keiba/race/denma/2605050805
+          --source-html jra_step66/verification/tokyo_20261129_05R/source.html
+          --source-metadata jra_step66/verification/tokyo_20261129_05R/source.json
+          --out /tmp/jra-ci-replay
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prediction-checks-${{ github.run_id }}
+          path: |
+            test-results.xml
+            /tmp/jra-ci-replay
+          retention-days: 90

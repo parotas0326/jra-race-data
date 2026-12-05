@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+request.json
+prediction-run.log
+test-results.xml
+!jra_step66/verification/test-results.xml

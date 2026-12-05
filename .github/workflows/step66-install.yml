@@ -1,0 +1,64 @@
+name: Install reviewed STEP66 package
+on:
+  push:
+    branches: [codex/step66-prerace-system]
+    paths: [.github/workflows/step66-install.yml]
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/step66-prerace-system
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and unpack the approved package
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import hashlib, zipfile, stat
+          package = Path('step66-deployment-payload.zip')
+          assert hashlib.sha256(package.read_bytes()).hexdigest() == 'b92d12f3535f36ac818fb79992181e463f0f1f26aba3a1c39ac3ab2e39958bef'
+          with zipfile.ZipFile(package) as archive:
+              assert len(archive.infolist()) == 40
+              for item in archive.infolist():
+                  p = Path(item.filename)
+                  assert not p.is_absolute() and '..' not in p.parts
+                  assert not stat.S_ISLNK(item.external_attr >> 16)
+                  assert item.filename.startswith('jra_step66/') or item.filename in ['README.md', 'AGENTS.md', '.gitignore', '.github/workflows/prerace.yml', '.github/workflows/prerace-check.yml']
+                  if item.filename.startswith('.github/'):
+                      assert p.read_bytes() == archive.read(item), 'Workflows must be uploaded unchanged through the owner UI first'
+              archive.extractall('.')
+          PYCODE
+      - name: Install frozen dependencies
+        run: pip install -r jra_step66/requirements.txt pytest==9.0.2
+      - name: Run the 25 safety and inference checks
+        run: python -m pytest jra_step66/tests -q --junitxml=/tmp/step66-install-tests.xml
+      - name: Verify the sealed forecast record
+        run: |
+          python - <<'PYCODE'
+          from jra_step66.compare import verify_saved
+          verify_saved('jra_step66/verification/tokyo_20261129_05R')
+          print('Original prediction record verified')
+          PYCODE
+      - name: Save reviewed source without changing the model
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          rm step66-deployment-payload.zip
+          git add -- jra_step66 README.md AGENTS.md .gitignore step66-deployment-payload.zip
+          git diff --cached --exit-code -- jra_step64 jra_step65 predict_prerace.py
+          git commit -m 'Install reviewed STEP66 source and verification records'
+          git push origin HEAD:codex/step66-prerace-system
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: step66-install-verification
+          path: /tmp/step66-install-tests.xml
