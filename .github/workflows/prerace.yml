@@ -1,38 +1,72 @@
-name: JRA STEP66 pre-race prediction (manual verified entries)
+name: JRA 研究AI予想
 on:
   workflow_dispatch:
+    inputs:
+      request:
+        description: '例: 2026-11-29 東京5R（日付省略は日本時間の今日）'
+        required: true
+        type: string
+        default: '東京5R'
+      historical_smoke:
+        description: '終了済みレースの再現動作確認（実戦成績に含めない）'
+        type: boolean
+        default: false
+  issues:
+    types: [opened]
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: jra-prerace-prediction
   cancel-in-progress: false
 jobs:
   predict:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.user.login == github.repository_owner &&
+      (startsWith(github.event.issue.title, '[予想] ') || startsWith(github.event.issue.title, '[動作確認] ')))
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'issues' && github.event.repository.default_branch || github.ref_name }}
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install -r jra_step65/requirements.txt
-      - name: Preflight entries (fail closed)
-        run: python jra_step66/preflight.py --entries jra_step65/entries.csv
-      - name: Predict before scheduled start
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: jra_step66/requirements.txt
+      - run: pip install -r jra_step66/requirements.txt
+      - name: 依頼を検査
+        id: request
+        env:
+          REQUEST_TEXT: ${{ inputs.request }}
+          SMOKE_TEST: ${{ inputs.historical_smoke }}
+        run: python -m jra_step66.request
+      - name: 出馬表取得・検査・研究AI予想・保存
         run: |
-          mkdir -p predictions
-          OUT="predictions/$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.csv"
-          python jra_step65/predict_prerace.py --entries jra_step65/entries.csv --model jra_step64/frozen_model.joblib --history jra_step64/history_snapshot.csv.gz --out "$OUT"
-          echo "PREDICTION_FILE=$OUT" >> "$GITHUB_ENV"
-      - name: Upload prediction artifact even if git push fails
+          set -o pipefail
+          python -m jra_step66.workflow_run 2>&1 | tee prediction-run.log
+      - name: スマホ用の全頭予想を表示
+        if: success()
+        env:
+          PREDICTION_DIR: ${{ steps.request.outputs.out }}
+        run: cat "$PREDICTION_DIR/forecast.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: 予想とログを保存（失敗時も保存）
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: prerace-prediction-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ env.PREDICTION_FILE }}
+          path: |
+            ${{ steps.request.outputs.out }}
+            prediction-run.log
+            request.json
+          if-no-files-found: warn
           retention-days: 90
-      - name: Commit prediction without altering earlier records
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add "$PREDICTION_FILE"
-          git commit -m "Record pre-race prediction $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          git push
+      - name: 既存記録を上書きせずGitHubに保存
+        if: success()
+        run: python -m jra_step66.publish
