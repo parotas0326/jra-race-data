@@ -1,0 +1,46 @@
+{
+  "input": "2026-11-29 東京5R",
+  "explicit_entry_url_supplied": false,
+  "auto_resolved_url": "https://sports.yahoo.co.jp/keiba/race/denma/2605050805",
+  "all_11_runners_predicted": true,
+  "same_ranks_as_original": true,
+  "maximum_probability_difference": 0.0,
+  "repeat_purpose": "resolver and integration regression only; not another accuracy experiment",
+  "record": {
+    "saved_at": "2026-12-05T10:20:32.123858+00:00",
+    "status": "complete",
+    "prediction_status": "retrospective_smoke",
+    "files": {
+      "audit.json": "8e72ee9212daeb1c18ceb5f74f6b7b388bd167609bf0e1e765158d76ddef66d2",
+      "entries.csv": "d1dd3893333759090889c5e45197985f6c4397d5513e4422ca56006a0232a7ac",
+      "events.json": "1dceb781f38db00c29f1012751c307d02fd4a07e95552dff274f590d8e7494c5",
+      "excluded.csv": "6381a29a40b0d5bfefd0388b005ea41146dcb5a5e54c8f1a481d4e4e016c86f5",
+      "features.csv": "726f505e9308aa5dbfe1670815ceca366662c9d393074506370172c8022db25b",
+      "forecast.html": "a0d95f6336717f724f6afa313381a3231e512ba734502e101a5f0c4a3507376b",
+      "forecast.md": "5032789496b1bc26071f409a999f14fb0ba31dd469e4c2d800aa4f54945b7224",
+      "predictions.csv": "ee4347ac4ebec3bc53004b276e1f003860248c910bc952965535380f4ae0ded3",
+      "source.html": "aade89ed0918ba515ebed18127cc6b0f162e43cf473aefc3327fc6e936e30585",
+      "source.json": "0e7b7acf4c7fd3bec414dfd41c20558678d68a336761e348bdf8e84a6e4c3975"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-12-05T10:20:14.450403+00:00",
+      "event": "model_loaded",
+      "model_sha256": "2934647693f9ad5ecd8be5050f3bbe6aaed6a782a3ac6d9d55da98af3e78724a"
+    },
+    {
+      "at": "2026-12-05T10:20:31.687828+00:00",
+      "event": "entries_validated",
+      "active": 11,
+      "excluded": 0,
+      "source_sha256": "aade89ed0918ba515ebed18127cc6b0f162e43cf473aefc3327fc6e936e30585"
+    },
+    {
+      "at": "2026-12-05T10:20:32.115957+00:00",
+      "event": "inference_complete",
+      "runners": 11,
+      "probability_sum": 1.0000000000000002
+    }
+  ]
+}
